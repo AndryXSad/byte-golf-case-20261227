@@ -1,9 +1,9 @@
-import * as fs from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const input = process.env.MAKEFUN_INPUT_DIR || "/input";
 const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const name = fs.readdirSync(input)[0];
-const data = fs.readFileSync(input + "/" + name);
+const name = readdirSync(input)[0];
+const data = readFileSync(input + "/" + name);
 
 for (let i = 0; i < data.length; i++) {
   const letter = data[i] | 32;
@@ -12,4 +12,4 @@ for (let i = 0; i < data.length; i++) {
   }
 }
 
-fs.writeFileSync(output + "/" + name.replace(/in$/, "out"), data);
+writeFileSync(output + "/" + name.replace(/in$/, "out"), data);
